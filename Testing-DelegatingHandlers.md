@@ -1,5 +1,6 @@
 Here is an example to test Delegating Handlers.  Here is an example delegating handler 
 
+```cs
     public class HandlerToTest: DelegatingHandler
     {
         ILogger<HandlerToTest> _logger;
@@ -13,9 +14,10 @@ Here is an example to test Delegating Handlers.  Here is an example delegating h
             return response;
         }
     }
-
+```
 To set up your test you will need to do the following 
 
+```cs
     public class HandlerToTestSpecs
     {
         protected readonly MockHttpMessageHandler httpMock = new MockHttpMessageHandler();
@@ -28,10 +30,11 @@ To set up your test you will need to do the following
             return new HttpMessageInvoker(subject);
         }
     }
-
+```
 
 Here is an example test
- 
+
+```cs
      public class SendAsyncTests : HandlerToTestSpecs
      {
         [Fact]
@@ -62,9 +65,11 @@ Here is an example test
 
         }
     }
+```
     
 Where the extension method for the ILogger is
 
+```cs
     public static class MockLoggerExtensions
     {
         public static Mock<ILogger<T>> VerifyMessage<T>(this Mock<ILogger<T>> logger, LogLevel level, string expectedMessage)
@@ -82,3 +87,4 @@ Where the extension method for the ILogger is
             return logger;
         }
     }
+```
